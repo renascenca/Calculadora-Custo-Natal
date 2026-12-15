@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto custa o meu Natal em horas de trabalho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Zalando+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: coluna única de leitura, resultados em destaque, secções empilhadas */
+  --page:#e3e9ee; --bg:#f4f1ea; --card:#fffdf8; --ink:#1d2433; --muted:#667085; --line:#e3ded2; --accent:#1f6b45; --accent-ink:#ffffff; --track:#e9e4d8; --free:#f6e08a;
+  --c1:#2f8f5b; --c2:#5b9a3c; --c3:#d99a1e; --c4:#e0662b; --c5:#c9372c;
+  --display:"Zalando Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --page:#12151c; --bg:#12151c; --card:#1a1f29; --ink:#eceff4; --muted:#9aa4b5; --line:#2b3240; --accent:#7fd1a0; --accent-ink:#0f1722; --track:#2a303d; --free:#8a7628;
+  --c1:#4cc384; --c2:#8cc760; --c3:#f0b43e; --c4:#f2874f; --c5:#ef6a5f; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --page:#12151c; --bg:#12151c; --card:#1a1f29; --ink:#eceff4; --muted:#9aa4b5; --line:#2b3240; --accent:#7fd1a0; --accent-ink:#0f1722; --track:#2a303d; --free:#8a7628;
+  --c1:#4cc384; --c2:#8cc760; --c3:#f0b43e; --c4:#f2874f; --c5:#ef6a5f; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;text-align:left;text-wrap:wrap;font-weight:700}
+h1,h2{word-spacing:-0.19em}
+h2{font-size:24px}
+p{margin:0}
+.lead{color:var(--muted);max-width:60ch}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<style>
+header{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:4px;text-align:left}
+</style>
+<h1>Quanto custa o meu Natal<br>em horas de trabalho</h1>
+<p class="lead">Indique o salário líquido e quantas horas trabalha por dia. Depois escreva o valor de cada despesa de Natal e veja quanto do seu tempo de trabalho ela consome.</p>
+</header>
+
+<section class="card" id="perfil" aria-labelledby="t-perfil">
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.card h2{font-size:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:14px;font-weight:500}
+.field .hint{font-size:13px;color:var(--muted)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+input:hover,select:hover{border-color:var(--muted)}
+.req{color:var(--c5)}
+.err{font-size:14px;color:var(--c5);min-height:0}
+.rate{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.rate b{font-family:var(--display);font-weight:500;font-size:22px;color:var(--ink)}
+</style>
+<h2 id="t-perfil">1. O seu tempo</h2>
+<div class="grid2">
+<div class="field"><label for="salario">Salário líquido mensal (€) <span class="req" aria-hidden="true">*</span></label><input id="salario" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1200"><span class="hint">O que recebe na conta</span></div>
+<div class="field"><label for="subsidio">Subsídio de Natal líquido (€)</label><input id="subsidio" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1200"><span class="hint">Opcional, para ver quanto do Natal ele cobre</span></div>
+<div class="field"><label for="horas">Horas de trabalho por dia <span class="req" aria-hidden="true">*</span></label><input id="horas" type="number" inputmode="decimal" min="0" max="24" step="0.25" placeholder="8"><span class="hint">Obrigatório</span></div>
+<div class="field"><label for="dias">Dias trabalhados por mês</label><input id="dias" type="number" inputmode="decimal" min="1" max="31" step="1" placeholder="22"><span class="hint">Por omissão, 22</span></div>
+</div>
+<div class="grid3">
+<div class="field"><label for="nsal">Salários por ano</label><select id="nsal"><option value="12">12 salários</option><option value="14">14 salários</option></select><span class="hint">14 se os subsídios vêm à parte</span></div>
+<div class="field"><label for="idade">Idade atual</label><input id="idade" type="number" inputmode="numeric" min="16" max="80" step="1" placeholder="35"><span class="hint">Opcional, para a reforma</span></div>
+<div class="field"><label for="reforma">Idade da reforma</label><input id="reforma" type="number" inputmode="numeric" min="30" max="100" step="0.01" placeholder="66,75" value="66.75"><span class="hint">Por omissão, 66 anos e 9 meses</span></div>
+</div>
+<div class="err" id="err-perfil" role="alert"></div>
+<div class="rate" id="rate" hidden>Ganho líquido por hora <b id="rate-v">0 €</b> <span id="rate-s"></span></div>
+</section>
+
+<section class="card" id="despesa" aria-labelledby="t-desp">
+<style>
+.fixlist{display:flex;flex-direction:column;gap:8px}
+.frow{display:grid;grid-template-columns:190px 140px minmax(0,1fr);gap:10px;align-items:center}
+.frow label{font-weight:500}
+.fres{font-size:13px;color:var(--muted)}
+.sumline{display:flex;justify-content:space-between;gap:12px;font-weight:600;border-top:1px solid var(--line);padding-top:12px}
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td:first-child{white-space:normal;min-width:140px}
+.tbl tfoot td{font-weight:600;border-bottom:none}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media (max-width:560px){.tbl .imp{display:none}.tbl td,.tbl th{padding:8px 4px;white-space:normal}.tbl .dot{margin-right:0}.tbl td:nth-child(4){white-space:nowrap}.tbl th:nth-child(2),.tbl td:nth-child(2){display:none}}
+@media (max-width:560px){.frow{grid-template-columns:minmax(0,1fr) 130px}.fres{grid-column:1/-1;margin-top:-4px}}
+
+.sub{font-size:16px;font-weight:600;margin:0}
+</style>
+<h2 id="t-desp">2. As despesas de Natal</h2>
+<p class="lead">Preencha o que pensa gastar em cada uma. O resultado aparece em cada linha e na soma.</p>
+<div class="fixlist" id="nat-list"></div>
+<div class="sumline"><span>Soma das despesas</span><span id="nat-sum">0 €</span></div>
+</section>
+
+<section class="card" id="resultado" aria-labelledby="t-res" aria-live="polite">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--bg);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .l{font-size:13px;color:var(--muted)}
+.kpi .v{font-family:var(--display);font-weight:500;font-size:clamp(24px,5vw,30px);line-height:1.15;overflow-wrap:anywhere}
+.kpi .s{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted)}
+.impact{display:flex;flex-direction:column;gap:10px}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:6px 12px;border-radius:999px;border:2px solid currentColor;font-size:15px}
+.badge i{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block}
+.meter{position:relative;height:14px;background:var(--track);border-radius:999px;overflow:hidden}
+.meter span{position:absolute;inset:0 auto 0 0;border-radius:999px;transition:width .4s}
+.scale{position:relative;height:18px;font-size:13px;color:var(--muted)}
+.scale span{position:absolute;top:0;transform:translateX(-50%)}
+@media (max-width:560px){.scale .lo{display:none}}
+.impact p{color:var(--muted);font-size:14px}
+#res:not([hidden]){display:flex;flex-direction:column;gap:16px}
+</style>
+<h2 id="t-res">3. O resultado</h2>
+<p class="empty" id="res-empty">Preencha o salário, as horas por dia e pelo menos uma despesa de Natal para ver o resultado.</p>
+<div id="res" hidden>
+<h3 class="sub">Resultado por despesa</h3>
+<div class="tblwrap" id="parts"></div>
+<h3 class="sub" style="margin-top:8px">Resultado da soma</h3>
+<div class="kpis">
+<div class="kpi"><span class="l">Percentagem do salário líquido mensal</span><span class="v" id="k-pct">0%</span></div>
+<div class="kpi"><span class="l">Tempo de trabalho</span><span class="v" id="k-t">0</span><span class="s" id="k-ts"></span></div>
+</div>
+<div class="impact">
+<span class="badge" id="badge"><i></i><span id="badge-t">Impacto</span></span>
+<div class="meter" role="img" aria-label="Medidor de impacto"><span id="meter"></span></div>
+<div class="scale"><span style="left:0;transform:none">0%</span><span class="lo" style="left:10%">5%</span><span style="left:30%">15%</span><span style="left:60%">30%</span><span style="right:0;transform:none">50% ou mais</span></div>
+<p id="impact-txt"></p>
+</div>
+<div id="subbox" style="display:none;border-top:1px solid var(--line);padding-top:16px;flex-direction:column;gap:6px">
+<h3 class="sub">Subsídio de Natal</h3>
+<p id="sub-txt"></p>
+</div>
+<div id="annbox" style="border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px">
+<h3 class="sub">Peso do Natal no ano</h3>
+<p id="ann-txt"></p>
+</div>
+</div>
+</section>
+
+<section class="card" id="vida" aria-labelledby="t-vida">
+<style>
+.days{display:flex;flex-direction:column;gap:5px}
+.day{display:flex;gap:4px;align-items:center}
+.day .n{width:28px;font-size:12px;color:var(--muted);text-align:right;flex:none;padding-right:4px}
+.cell{flex:1 1 0;height:20px;border-radius:4px;background:var(--accent);position:relative;overflow:hidden}
+.cell b{position:absolute;inset:0 auto 0 0;background:var(--free)}
+.vida-txt{font-size:16px;font-weight:600;margin:0}
+#vida-box:not([hidden]){display:flex;flex-direction:column;gap:16px}
+.vgrid{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.vgrid .days{flex:0 1 340px;min-width:240px;width:100%;max-width:340px}
+.vaside{flex:1 1 180px;display:flex;flex-direction:column;gap:18px;min-width:170px}
+.vbig{display:flex;flex-direction:column;gap:2px}
+.vbig .v{font-family:var(--display);font-weight:500;font-size:48px;line-height:1}
+.vbig .s{font-size:14px;color:var(--muted)}
+.vida-sub{color:var(--muted);font-size:14px}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+</style>
+<h2 id="t-vida">4. Custo do Natal em tempo de trabalho</h2>
+<p class="empty" id="vida-empty">Aparece aqui assim que calcular uma despesa.</p>
+<div id="vida-box" hidden>
+<p class="vida-txt" id="vida-txt"></p>
+<div class="vgrid">
+<div class="days" id="days" role="img" aria-label="Dias de trabalho necessários, uma linha por dia e um quadrado por hora"></div>
+<div class="vaside">
+<div class="vbig"><span class="v" id="vida-big">0</span><span class="s" id="vida-big-s"></span></div>
+<div class="legend"><span><i style="background:var(--free)"></i>Hora de trabalho gasta nesta despesa</span><span><i style="background:var(--accent)"></i>Hora livre do dia</span></div>
+</div>
+</div>
+<p class="vida-sub" id="vida-sub"></p>
+<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px">
+<h3 class="sub">Até à reforma</h3>
+<p id="vida-ret"></p>
+</div>
+</div>
+</section>
+
+<p class="lead" style="font-size:13px">Os cálculos usam o salário líquido que indicou. As despesas de Natal guardadas ficam só neste navegador. Valor por hora = salário × salários por ano ÷ 12 ÷ (dias por mês × horas por dia). Os anos de trabalho até à reforma contam 12 meses de trabalho por ano, sem descontar férias.</p>
+<p class="lead" style="font-size:13px">Uso da IA Claude no apoio à produção.</p>
+</main>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var KEY="calc-natal-v1";
+var state={s:{salario:"",horas:"",dias:"22",nsal:"12",idade:"",reforma:"66.75",subsidio:""},h:[],n:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.s)state.s=Object.assign(state.s,p.s);if(p&&p.n&&typeof p.n==="object"&&!Array.isArray(p.n))state.n=p.n}}catch(e){}
+var MIG={"Consoada":"Ceia e Almoço de Natal","Ceia de Natal e almoço dia 25":"Ceia e Almoço de Natal","Transporte":"Deslocações"};
+Object.keys(MIG).forEach(function(k){if(state.n[k]!=null&&state.n[MIG[k]]==null)state.n[MIG[k]]=state.n[k];delete state.n[k]});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+var nf=function(d){return new Intl.NumberFormat("pt-PT",{minimumFractionDigits:d,maximumFractionDigits:d})};
+function eur(v){return new Intl.NumberFormat("pt-PT",{style:"currency",currency:"EUR",useGrouping:"always"}).format(v)}
+function pct(v){return nf(v<10?1:0).format(v)+"%"}
+function fd(d){return nf(d<10?1:0).format(d)}
+var CUR=null;
+function fy(y){var a=Math.floor(y+1e-9),m=Math.round((y-a)*12);if(m>=12){a++;m=0}var p=[];if(a>0)p.push(a+(a===1?" ano":" anos"));if(m>0)p.push(m+(m===1?" mês":" meses"));return p.length?p.join(" e "):"menos de 1 mês"}
+function ft(h){
+  var hpd=CUR?CUR.hpd:8,dpm=Math.max(1,Math.round(CUR?CUR.dpm:22));
+  var H=Math.round(h);
+  if(H<1)return "menos de 1 hora";
+  var mo=Math.floor(H/(hpd*dpm)),rem=H-mo*hpd*dpm,d=Math.floor(rem/hpd+1e-9),hr=Math.round(rem-d*hpd);
+  if(hr>0&&hr>=hpd-1e-9){d++;hr=0}
+  if(d>=dpm){mo++;d-=dpm}
+  var yr=Math.floor(mo/12);mo-=yr*12;
+  var parts=[];
+  if(yr)parts.push(yr+(yr===1?" ano":" anos"));
+  if(mo)parts.push(mo+(mo===1?" mês":" meses"));
+  if(d)parts.push(d+(d===1?" dia":" dias"));
+  if(hr)parts.push(hr+(hr===1?" hora":" horas"));
+  if(!parts.length)return "1 dia";
+  return parts.length>1?parts.slice(0,-1).join(", ")+" e "+parts[parts.length-1]:parts[0];
+}
+
+var LEVELS=[
+ {max:2,name:"Residual",cv:"--c1",txt:"Quase não se nota no mês. Um gasto que cabe sem esforço."},
+ {max:5,name:"Baixo",cv:"--c2",txt:"Pesa pouco no orçamento. Vale a pena se lhe der valor."},
+ {max:15,name:"Moderado",cv:"--c3",txt:"Já é uma fatia visível do mês. Pense se compensa o tempo gasto."},
+ {max:30,name:"Elevado",cv:"--c4",txt:"Consome grande parte do salário. Compare opções antes de decidir."},
+ {max:Infinity,name:"Muito elevado",cv:"--c5",txt:"Equivale a uma parte muito grande do que ganha num mês."}
+];
+function level(p){for(var i=0;i<LEVELS.length;i++)if(p<LEVELS[i].max)return LEVELS[i]}
+function num(el){var v=parseFloat(String(el.value).replace(",","."));return isFinite(v)?v:NaN}
+
+function profile(){
+  var sal=num($("salario")),hpd=num($("horas")),dpm=num($("dias")),ns=parseInt($("nsal").value,10)===14?14:12,age=num($("idade")),ret=num($("reforma")),sb=num($("subsidio"));
+  if(!isFinite(dpm)||dpm<=0)dpm=22;
+  var msg="";
+  if(!(sal>0)&&$("salario").value!=="")msg="Indique um salário líquido maior que zero.";
+  else if($("horas").value!==""&&(!(hpd>0)||hpd>24))msg="As horas por dia têm de estar entre 0 e 24.";
+  else if(dpm>31)msg="Os dias por mês não podem passar de 31.";
+  else if(isFinite(age)&&isFinite(ret)&&ret<=age)msg="A idade da reforma tem de ser maior que a idade atual.";
+  $("err-perfil").textContent=msg;
+  if(msg||!(sal>0)||!(hpd>0)||hpd>24)return null;
+  var yrs=(isFinite(age)&&isFinite(ret)&&age>=0&&ret>age&&ret<=100)?ret-age:null;
+  return {sal:sal,hpd:hpd,dpm:dpm,ns:ns,sub:(isFinite(sb)&&sb>0)?sb:0,annual:sal*ns,yrsLeft:yrs,rate:sal*ns/12/(dpm*hpd)};
+}
+function calc(v,P){var h=v/P.rate;return {pct:v/P.sal*100,h:h,d:h/P.hpd}}
+
+function renderRate(P){
+  $("rate").hidden=!P;
+  if(P){$("rate-v").textContent=eur(P.rate);$("rate-s").textContent="(líquido, "+nf(0).format(P.dpm)+" dias × "+nf(2).format(P.hpd).replace(",00","")+" h, "+P.ns+" salários por ano)"}
+}
+
+var NAMES=["Prendas","Jantares e outros convívios","Ceia e Almoço de Natal","Deslocações","Passagem de ano","Doações","Diversos"];
+function val(n){var v=parseFloat(String(state.n[n]==null?"":state.n[n]).replace(",","."));return isFinite(v)&&v>0?v:0}
+function total(){return NAMES.reduce(function(a,n){return a+val(n)},0)}
+function renderRows(P){
+  NAMES.forEach(function(n,i){
+    var v=val(n),el=$("nr"+i);
+    if(!P||!v){el.textContent="";return}
+    var r=calc(v,P);el.textContent=pct(r.pct)+" do salário · "+ft(r.h)+" de trabalho";
+  });
+  $("nat-sum").textContent=eur(total());
+}
+function renderParts(P,tot){
+  var rows=NAMES.map(function(n){var v=val(n);if(!v)return "";var r=calc(v,P),L=level(r.pct);return "<tr><td>"+esc(n)+"</td><td>"+eur(v)+"</td><td>"+pct(r.pct)+"</td><td>"+ft(r.h)+'</td><td><span class="dot" style="background:var('+L.cv+')"></span><span class="imp">'+L.name+"</span></td></tr>"}).join("");
+  var t=calc(tot,P),TL=level(t.pct);
+  $("parts").innerHTML='<table class="tbl"><thead><tr><th>Despesa</th><th>Valor</th><th>% do salário</th><th>Tempo de trabalho</th><th><span class="imp">Impacto</span></th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Soma</td><td>'+eur(tot)+"</td><td>"+pct(t.pct)+"</td><td>"+ft(t.h)+'</td><td><span class="dot" style="background:var('+TL.cv+')"></span><span class="imp">'+TL.name+"</span></td></tr></tfoot></table>";
+}
+
+function renderResult(P){
+  var v=total(),ok=P&&v>0;
+  $("res").hidden=!ok;$("res-empty").hidden=ok;
+  $("vida-box").hidden=!ok;$("vida-empty").hidden=ok;
+  if(!ok)return;
+  var r=calc(v,P),L=level(r.pct),col="var("+L.cv+")";
+  renderParts(P,v);
+  $("k-pct").textContent=pct(r.pct);
+  $("k-t").textContent=ft(r.h);
+  $("k-ts").textContent="1 dia = "+nf(2).format(P.hpd).replace(",00","")+" horas · 1 mês = "+nf(0).format(P.dpm)+" dias de trabalho";
+  var b=$("badge");b.style.color=col;$("badge-t").textContent="Impacto "+L.name.toLowerCase();
+  $("meter").style.width=Math.min(r.pct/50,1)*100+"%";$("meter").style.background=col;
+  $("impact-txt").textContent=L.txt;
+  renderAnnual(r,P,v);
+  renderSub(P,v);
+  renderLife(r,P,v);
+}
+
+var PHRASE={1:"uma vez por ano",12:"todos os meses",52:"todas as semanas",365:"todos os dias"};
+function renderSub(P,v){
+  var b=$("subbox");b.style.display=P.sub>0?"flex":"none";
+  if(!(P.sub>0))return;
+  var diff=P.sub-v;$("sub-txt").style.color=diff<0?"var(--c5)":"";$("sub-txt").style.fontWeight=diff<0?"600":"";
+  $("sub-txt").textContent="O subsídio de Natal líquido de "+eur(P.sub)+" cobre "+pct(Math.min(P.sub/v,1)*100)+" das despesas de Natal ("+eur(v)+"). "+(diff>=0?"Sobram "+eur(diff)+".":"Faltam "+eur(-diff)+", o que equivale a "+ft(-diff/P.rate)+" de trabalho.");
+}
+function renderAnnual(r,P,v){
+  var f=1,a=v*f,h=a/P.rate,d=h/P.hpd;
+  $("ann-txt").textContent="O Natal pesa "+pct(a/P.annual*100)+" do que ganha num ano, ou seja "+ft(h)+" de trabalho.";
+}
+
+function renderLife(r,P,v){
+  var obj="O seu Natal";
+  $("vida-txt").textContent=obj+" custa "+ft(r.h)+" da sua vida a trabalhar.";
+  var days=Math.ceil(r.h/P.hpd),cap=Math.max(1,Math.round(P.dpm)),shown=cap,cells=Math.ceil(P.hpd),out="";
+  for(var d=0;d<shown;d++){
+    var rowH=Math.max(0,Math.min(P.hpd,r.h-d*P.hpd)),row='<div class="day"><span class="n">'+(d+1)+'</span>';
+    for(var j=0;j<cells;j++){
+      var capc=Math.max(0,Math.min(1,P.hpd-j)),f=capc>0?Math.max(0,Math.min(rowH-j,capc))/capc:0;
+      row+='<span class="cell"'+(capc<1?' style="flex-grow:'+capc+'"':'')+'><b style="width:'+Math.round(f*100)+'%"></b></span>';
+    }
+    out+=row+"</div>";
+  }
+  $("days").innerHTML=out;
+  $("vida-big").textContent=nf(1).format(r.d).replace(/,0$/,"");$("vida-big-s").textContent=(Math.round(r.d*10)/10===1?"dia":"dias")+" de trabalho, num mês de "+cap;
+  var months=r.d/P.dpm,sub="O quadro representa um mês de "+cap+" dias de trabalho: cada linha é um dia e cada quadrado é uma hora.";
+  if(days>cap)sub+=" O Natal ultrapassa o mês: são "+nf(0).format(days)+" dias de trabalho, mais do que as "+cap+" linhas.";
+  sub+=" Equivale a "+nf(months<1?0:1).format(months<1?months*100:months)+(months<1?"% de um mês":" meses")+" de trabalho a tempo inteiro.";
+  $("vida-sub").textContent=sub;
+  var ret=$("vida-ret");
+  if(P.yrsLeft){
+    var f=1,yh=12*P.dpm*P.hpd,once=r.h/(P.yrsLeft*yh),rep=r.h*f/yh*P.yrsLeft;
+    ret.textContent="Faltam "+fy(P.yrsLeft)+" até à reforma. Este Natal gasta "+pct(once*100)+" do tempo de trabalho que lhe resta. Se mantiver esta despesa todos os anos até à reforma, não considerando a inflação e outras variáveis, o Natal vai-lhe custar "+ft(r.h*P.yrsLeft)+" de trabalho, ou seja "+pct(rep/P.yrsLeft*100)+" da vida de trabalho que lhe falta.";
+  }else{
+    ret.textContent="Indique a idade atual e a idade da reforma, no primeiro passo, para ver quantos anos de trabalho esta despesa custa até se reformar.";
+  }
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function update(){
+  state.s={salario:$("salario").value,horas:$("horas").value,dias:$("dias").value,nsal:$("nsal").value,idade:$("idade").value,reforma:$("reforma").value,subsidio:$("subsidio").value};save();
+  var P=profile();CUR=P;renderRate(P);renderResult(P);renderRows(P);
+}
+
+$("salario").value=state.s.salario;$("horas").value=state.s.horas;$("dias").value=state.s.dias;$("nsal").value=state.s.nsal==="14"?"14":"12";$("idade").value=state.s.idade;$("reforma").value=state.s.reforma||"66.75";$("subsidio").value=state.s.subsidio||"";
+["salario","horas","dias","nsal","idade","reforma","subsidio"].forEach(function(id){$(id).addEventListener("input",update);$(id).addEventListener("change",update)});
+$("nat-list").innerHTML=NAMES.map(function(n,i){return '<div class="frow"><label for="nv'+i+'">'+n+'</label><input id="nv'+i+'" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0 €"><span class="fres" id="nr'+i+'"></span></div>'}).join("");
+NAMES.forEach(function(n,i){
+  var el=$("nv"+i);if(state.n[n]!=null)el.value=state.n[n];
+  el.addEventListener("input",function(){state.n[n]=el.value;update()});
+});
+update();
+})();
+</script>
+</body>
+</html>
